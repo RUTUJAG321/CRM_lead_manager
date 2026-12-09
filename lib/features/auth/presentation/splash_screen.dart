@@ -107,7 +107,7 @@ class _SplashScreenState extends State<SplashScreen>
                 opacity: _fade,
                 child: Column(
                   children: [
-                    SizedBox(
+                    SizedBox(   
                       width: 26,
                       height: 26,
                       child: CircularProgressIndicator(
