@@ -45,3 +45,5 @@ flutter run
 
 # 5. Build the release Android APK
 flutter build apk --release
+## Demo Screen Recording
+Watch the full application walkthrough here: [CRM Lead Manager Demo Video](https://drive.google.com/file/d/1eiqlRTXhalQHrWXSLB25jz2FPtyAgnRI/view?usp=drivesdk)
