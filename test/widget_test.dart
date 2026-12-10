@@ -1,30 +1,33 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:crm_lead_manager/app.dart';
+import 'package:crm_lead_manager/core/network/connectivity_provider.dart';
+import 'package:crm_lead_manager/features/auth/domain/auth_repository.dart';
+import 'package:crm_lead_manager/features/auth/presentation/auth_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:crm_lead_manager/main.dart';
+class _MockAuthRepository extends Mock implements AuthRepository {}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('CrmApp redirects unauthenticated user to LoginScreen',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final repo = _MockAuthRepository();
+    when(() => repo.restoreSession()).thenAnswer((_) async => null);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(repo),
+          isOfflineProvider.overrideWith((ref) => Stream.value(false)),
+        ],
+        child: const CrmApp(),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Sign In'), findsOneWidget);
+    expect(find.text('CRM Lead Manager'), findsOneWidget);
   });
 }

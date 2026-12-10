@@ -21,13 +21,13 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 1100),
     );
     _fade = CurvedAnimation(
       parent: _controller,
       curve: const Interval(0.0, 0.7, curve: Curves.easeOut),
     );
-    _scale = Tween<double>(begin: 0.7, end: 1.0).animate(
+    _scale = Tween<double>(begin: 0.78, end: 1.0).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
     );
     _controller.forward();
@@ -41,18 +41,13 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    const onBrand = Colors.white;
+    final theme = Theme.of(context);
+    final brand = context.brandTheme;
 
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.seed, AppColors.seedDark],
-          ),
-        ),
+        decoration: BoxDecoration(gradient: brand.splashGradient),
         child: SafeArea(
           child: Column(
             children: [
@@ -64,38 +59,38 @@ class _SplashScreenState extends State<SplashScreen>
                   child: Column(
                     children: [
                       Container(
-                        width: 110,
-                        height: 110,
+                        width: 108,
+                        height: 108,
                         decoration: BoxDecoration(
-                          color: onBrand.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(32),
+                          color: brand.splashForeground.withValues(alpha: 0.14),
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusLg + 12),
                           border: Border.all(
-                            color: onBrand.withValues(alpha: 0.3),
+                            color:
+                                brand.splashForeground.withValues(alpha: 0.35),
                             width: 1.5,
                           ),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.groups_rounded,
-                          size: 60,
-                          color: onBrand,
+                          size: 56,
+                          color: brand.splashForeground,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      const Text(
+                      Text(
                         AppConstants.appName,
-                        style: TextStyle(
-                          color: onBrand,
-                          fontSize: 28,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          color: brand.splashForeground,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
+                          letterSpacing: -0.3,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
                         AppConstants.tagline,
-                        style: TextStyle(
-                          color: onBrand.withValues(alpha: 0.8),
-                          fontSize: 15,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: brand.splashForeground.withValues(alpha: 0.8),
                         ),
                       ),
                     ],
@@ -107,20 +102,19 @@ class _SplashScreenState extends State<SplashScreen>
                 opacity: _fade,
                 child: Column(
                   children: [
-                    SizedBox(   
+                    SizedBox(
                       width: 26,
                       height: 26,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.5,
-                        color: onBrand.withValues(alpha: 0.9),
+                        color: brand.splashForeground,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
                       AppConstants.version,
-                      style: TextStyle(
-                        color: onBrand.withValues(alpha: 0.6),
-                        fontSize: 12,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: brand.splashForeground.withValues(alpha: 0.7),
                       ),
                     ),
                   ],

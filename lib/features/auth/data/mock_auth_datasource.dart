@@ -2,12 +2,22 @@ import '../../../core/error/app_exception.dart';
 import 'user_model.dart';
 
 class MockAuthDataSource {
+  MockAuthDataSource({this.simulateNetworkError = false});
+
+  final bool simulateNetworkError;
+
   static const _validEmail = 'admin@crm.com';
   static const _validPassword = 'Admin@123';
 
   Future<({String token, UserModel user})> login(
-      String email, String password) async {
-    await Future.delayed(const Duration(milliseconds: 1500));
+    String email,
+    String password,
+  ) async {
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+
+    if (simulateNetworkError) {
+      throw const NetworkException();
+    }
 
     if (email.trim().toLowerCase() != _validEmail ||
         password != _validPassword) {
@@ -27,8 +37,14 @@ class MockAuthDataSource {
   }
 
   Future<UserModel> updateProfile(
-      UserModel current, String name, String phone) async {
-    await Future.delayed(const Duration(milliseconds: 800));
+    UserModel current,
+    String name,
+    String phone,
+  ) async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    if (simulateNetworkError) {
+      throw const NetworkException();
+    }
     return UserModel.fromUser(current.copyWith(name: name, phone: phone));
   }
 }

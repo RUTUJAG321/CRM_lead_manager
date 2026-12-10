@@ -1,4 +1,4 @@
-/// 4/8 px spacing scale. Use these instead of hard-coded numbers.
+/// 4/8 px spacing & soft corner radius scale.
 class AppSpacing {
   AppSpacing._();
 
@@ -8,5 +8,7 @@ class AppSpacing {
   static const double lg = 24;
   static const double xl = 32;
 
-  static const double radius = 12;
+  static const double radiusSm = 12;
+  static const double radius = 16;
+  static const double radiusLg = 20;
 }

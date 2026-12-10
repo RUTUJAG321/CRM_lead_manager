@@ -1,13 +1,19 @@
-import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
-
 enum LeadStatus {
-  newLead('New', AppColors.statusNew),
-  interested('Interested', AppColors.statusInterested),
-  converted('Converted', AppColors.statusConverted),
-  lost('Lost', AppColors.statusLost);
+  newLead('New', 'new'),
+  contacted('Contacted', 'contacted'),
+  interested('Interested', 'interested'),
+  converted('Converted', 'converted'),
+  lost('Lost', 'lost');
 
-  const LeadStatus(this.label, this.color);
+  const LeadStatus(this.label, this.apiValue);
+
   final String label;
-  final Color color;
+  final String apiValue;
+
+  static LeadStatus fromApi(String? value) {
+    return LeadStatus.values.firstWhere(
+      (s) => s.apiValue == value || s.name == value || s.label == value,
+      orElse: () => LeadStatus.newLead,
+    );
+  }
 }

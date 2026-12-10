@@ -32,4 +32,4 @@ class NotFoundException extends AppException {
 
 class UnknownException extends AppException {
   const UnknownException([super.message = 'Something went wrong.']);
-}s
+}
